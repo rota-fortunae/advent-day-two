@@ -1,0 +1,9 @@
+res://main.tscn
+res://character_body_2d.gd
+res://score_area.gd
+res://main.gd
+res://pipes.tscn
+res://character_body_2d_2.gd
+res://character_body_2d_3.gd
+res://character_body_2d_4.gd
+res://pipes.gd

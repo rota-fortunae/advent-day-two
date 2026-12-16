@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dsg7s64hf4511"]
+
+[ext_resource type="Script" uid="uid://hc8w32c4cylj" path="res://pipes.gd" id="1_l4tgv"]
+[ext_resource type="Texture2D" uid="uid://bg1t1owemvibl" path="res://advent_two.png" id="1_og227"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(16, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(16, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(20, 215)
+
+[node name="pipes" type="Node2D" unique_id=1842739787]
+script = ExtResource("1_l4tgv")
+
+[node name="top_pipe" type="StaticBody2D" parent="." unique_id=1976315295]
+
+[node name="Sprite2D" type="Sprite2D" parent="top_pipe" unique_id=183159901]
+position = Vector2(43, -24)
+texture = ExtResource("1_og227")
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 112)
+
+[node name="Sprite2D2" type="Sprite2D" parent="top_pipe" unique_id=1263896751]
+position = Vector2(43, 56)
+texture = ExtResource("1_og227")
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 112)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top_pipe" unique_id=814720483]
+position = Vector2(43, 47.5)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1033994009]
+position = Vector2(0, 31)
+
+[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=543725369]
+position = Vector2(102, 270)
+texture = ExtResource("1_og227")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 128)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=2140478535]
+position = Vector2(102, 159)
+texture = ExtResource("1_og227")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1012256436]
+position = Vector2(102, 150.5)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=1285883316]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=802800587]
+position = Vector2(151, 99)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="ScoreArea" method="_on_body_entered"]
+[connection signal="body_shape_entered" from="ScoreArea" to="." method="_on_score_area_body_shape_entered"]
